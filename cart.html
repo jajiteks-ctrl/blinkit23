@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZJ Responsive Navbar</title>
+    <link rel="stylesheet" href="./css/index.css" />
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">ZJ</span>
+            <span class="logo-text">ZONE<span class="logo-dot">.</span></span>
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="#cart">Cart <span class="cart-count" id="cartCount">0</span></a></li>
+            <li><a href="#wishlist">Wishlist</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
+
+    </nav>
+
+    <div id = "cartContainer">
+        
+
+    </div>
+
+   
+
+    
+    <script>
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+
+            navLinks.classList.toggle("show");
+
+            const isOpen = navLinks.classList.contains("show");
+
+            menuBtn.innerHTML = isOpen ? "✕" : "☰";
+            menuBtn.setAttribute("aria-expanded", isOpen);
+
+        });
+
+        // Active menu item
+
+        const links = document.querySelectorAll(".nav-links a");
+
+        links.forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                links.forEach(item =>
+                    item.classList.remove("active")
+                );
+
+                link.classList.add("active");
+
+                navLinks.classList.remove("show");
+                menuBtn.innerHTML = "☰";
+                menuBtn.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+        // Dynamic cart count example
+
+        let cartCount = 0;
+
+        function addToCart() {
+            cartCount++;
+            document.getElementById("cartCount").innerText = cartCount;
+        }
+
+    </script>
+    <script src = "product.js">
+
+    </script>
+
+    
+
+</body>
+
+</html>

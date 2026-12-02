@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZJ Responsive Navbar</title>
+    <link rel="stylesheet" href="./css/index.css" />
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">ZJ</span>
+            <span class="logo-text">ZONE<span class="logo-dot">.</span></span>
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="cart.html">Cart</li>
+            <li><a href="#wishlist">Wishlist</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <p id = "wleocme"></p>
+            <button onclick = "removeUser()">Logout</button>
+           
+        </ul>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
+
+    </nav>
+
+    <div class="prod-hero-container">
+
+    </div>
+
+    <!-- <div id = "ProductContainer" class = "product-container">
+
+</div> -->
+
+    <section class="products-section">
+
+        <!-- Side Navbar -->
+        <aside class="side-navbar">
+            <ul>
+                <li class="side-active">All</li>
+                <li onclick = "displayCategoryProducts('Dairy')">Dairy</li> <hr/>
+                <li onclick = "displayCategoryProducts('Fruits')">Fruits</li><hr/>
+                <li onclick = "displayCategoryProducts('Vegetables')">Vegetables</li><hr/>
+                <li onclick = "displayCategoryProducts('Snacks')">Snacks</li><hr/>
+                <li onclick = "displayCategoryProducts('Bakery')">Bakery</li><hr/>
+            </ul>
+        </aside>
+
+        <!-- Existing Product Container -->
+        <div id="ProductContainer" class="product-container">
+
+        </div>
+
+    </section>
+    <script>
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+
+            navLinks.classList.toggle("show");
+
+            const isOpen = navLinks.classList.contains("show");
+
+            menuBtn.innerHTML = isOpen ? "✕" : "☰";
+            menuBtn.setAttribute("aria-expanded", isOpen);
+
+        });
+
+        // Active menu item
+
+        const links = document.querySelectorAll(".nav-links a");
+
+        links.forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                links.forEach(item =>
+                    item.classList.remove("active")
+                );
+
+                link.classList.add("active");
+
+                navLinks.classList.remove("show");
+                menuBtn.innerHTML = "☰";
+                menuBtn.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+        // Dynamic cart count example
+
+        let cartCount = 0;
+
+        function addToCart() {
+            cartCount++;
+            document.getElementById("cartCount").innerText = cartCount;
+        }
+
+    </script>
+
+    <script src="product.js">
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img {
+            width: 150px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <input type="search" id="userValue" />
+    <button onclick="filterBysearch()">Search</button>
+    <select onchange="filterByCuisine()" id="filterCuisine">
+        <option>Filter BY cusine</option>
+        <option>Italian</option>
+        <option>Asian</option>
+        <option>Indian</option>
+        <option>Pakistani</option>
+        <option>American</option>
+    </select>
+
+    <select onchange="filterByLucn()" id="filterMeal">
+        <option>Filter BY Meal</option>
+        <option>Breakfast</option>
+        <option>Lunch</option>
+        <option>Dinner</option>
+
+    </select>
+    <button onclick="getallRecipes()">Get all Recipes</button>
+
+    <div id="parentContainer">
+
+    </div>
+
+    <script>
+
+        let parentContainerE1 = document.getElementById("parentContainer")
+        let allRecipes = []
+
+
+
+
+        async function getallRecipes() {
+            try {
+                const res = await fetch('https://dummyjson.com/recipes')
+                const data = await res.json()
+                allRecipes = data.recipes
+                displayallRecipes(allRecipes)
+                console.log(data)
+
+
+            }
+            catch (err) {
+                console.log("something went to wrong", err)
+            }
+        }
+
+        getallRecipes()
+
+        async function filterBysearch() {
+            let userValueE1 = document.getElementById("userValue").value
+
+            if (!userValueE1) {
+                alert("no items found")
+
+            }
+
+            const res = await fetch(`https://dummyjson.com/recipes/search?q=${userValueE1}`)
+            const data = await res.json()
+            displayallRecipes(data.recipes)
+
+        }
+
+
+        async function filterByLucn() {
+            let filterMealE1 = document.getElementById("filterMeal").value
+
+            if (!filterMealE1) {
+                alert("no items found")
+
+            }
+
+            const res = await fetch(`https://dummyjson.com/recipes/meal-type/${filterMealE1}`)
+            const data = await res.json()
+            displayallRecipes(data.recipes)
+        }
+
+        function filterByCuisine() {
+            let filterCuisineE1 = document.getElementById("filterCuisine").value
+
+            let filterValues = allRecipes.filter(item => {
+                return item.cuisine.toLowerCase() === filterCuisineE1.toLowerCase()
+            })
+            displayallRecipes(filterValues)
+
+        }
+
+        function displayallRecipes(recipes) {
+            parentContainerE1.innerHTML = ""
+
+            recipes.forEach(item => {
+
+                parentContainerE1.innerHTML += `
+
+                <div onclick = "getSingleRecipe(${item.id})">
+                    <h3>${item.name}</h3>
+                    <img src = ${item.image} />
+                     <p>cuisine_type : ${item.cuisine}</p>
+                </div>
+                `
+            })
+
+        }
+
+        async function getSingleRecipe(id) {
+            try {
+                const res = await fetch(`https://dummyjson.com/recipes/${id}`)
+                const data = await res.json()
+               
+                displaySingleItem(data)
+
+            }
+            catch (err) {
+                console.log("something went to wring", err)
+            }
+
+
+        }
+
+        function displaySingleItem(item) {
+            parentContainerE1.innerHTML = `
+              <div>
+                    <h3>${item.name}</h3>
+                    <img src = ${item.image} />
+                     <p>cuisine_type : ${item.cuisine}</p>
+                     <ul>
+                        ${item.ingredients.map(ing=>{
+                           return `<li>${ing}</li>`
+                        }).join("")}
+                    </ul>
+                    <h3>step by step instructions</h3>
+                    <ol>
+                        ${item.instructions.map(ing=>{
+                            return `<li>${ing}</li>`
+                        }).join("")}
+                    </ol>
+
+                    <button onclick="getallRecipes()">see all recipes</button>
+
+                </div>
+            
+            `
+
+
+        }
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>
